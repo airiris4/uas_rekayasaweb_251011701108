@@ -1,0 +1,70 @@
+
+# ERD Database TalentaHub
+
+Aplikasi Portal Lowongan Kerja dan Magang
+
+## Daftar Tabel
+
+### 1. users
+- id (PK)
+- name
+- email (UNIQUE)
+- password
+- role
+- created_at
+- updated_at
+
+### 2. perusahaan
+- id (PK)
+- user_id (FK -> users.id)
+- nama_perusahaan
+- alamat
+- telepon
+- created_at
+- updated_at
+
+### 3. bidang
+- id (PK)
+- nama_bidang
+- deskripsi
+- created_at
+- updated_at
+
+### 4. lowongan
+- id (PK)
+- perusahaan_id (FK -> perusahaan.id)
+- bidang_id (FK -> bidang.id)
+- judul
+- deskripsi
+- batas_waktu
+- status
+- created_at
+- updated_at
+
+### 5. pelamar
+- id (PK)
+- user_id (FK -> users.id)
+- nama_lengkap
+- telepon
+- alamat
+- created_at
+- updated_at
+
+### 6. lamaran
+- id (PK)
+- pelamar_id (FK -> pelamar.id)
+- lowongan_id (FK -> lowongan.id)
+- file_cv
+- status
+- tanggal_melamar
+- created_at
+- updated_at
+
+## Relasi Antar Tabel
+
+- users memiliki satu profil perusahaan atau pelamar.
+- perusahaan dapat membuat banyak lowongan.
+- bidang dapat memiliki banyak lowongan.
+- lowongan dapat menerima banyak lamaran.
+- pelamar dapat mengirim banyak lamaran.
+- Satu pelamar hanya boleh melamar satu kali pada lowongan yang sama.

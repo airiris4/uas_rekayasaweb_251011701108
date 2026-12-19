@@ -44,8 +44,14 @@ php artisan config:clear || true
 php artisan config:cache || true
 php artisan view:cache || true
 
-# Run pending migrations gracefully (safe even before or after importing SQL dump)
-php artisan migrate --force || true
+# Run pending migrations with retry (gives Railway private DB network a few seconds to come up)
+for i in 1 2 3 4 5; do
+    if php artisan migrate --force; then
+        break
+    fi
+    echo "Migration attempt $i failed, retrying in 2s..." >&2
+    sleep 2
+done
 
 # Ensure www-data owns any cache/log files created during boot
 chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache

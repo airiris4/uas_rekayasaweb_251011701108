@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y \
     && docker-php-ext-install pdo_mysql mbstring bcmath zip exif pcntl \
     && a2enmod rewrite \
     && echo "ServerName localhost" >> /etc/apache2/apache2.conf \
-    && printf "upload_max_filesize=10M\npost_max_size=12M\nmemory_limit=256M\n" > /usr/local/etc/php/conf.d/uploads.ini \
+    && printf "upload_max_filesize=10M\npost_max_size=12M\nmemory_limit=256M\noutput_buffering=4096\n" > /usr/local/etc/php/conf.d/uploads.ini \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
